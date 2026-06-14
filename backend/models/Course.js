@@ -1,0 +1,60 @@
+const mongoose = require('mongoose');
+
+/**
+ * Course Schema
+ * Defined based on the Student Dashboard requirements
+ */
+const CourseSchema = new mongoose.Schema({
+  title: {
+    type: String,
+    required: [true, 'Please add a course title'],
+    unique: true,
+  },
+  instructor: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: [true, 'Please add an instructor reference'],
+  },
+  resources: [{
+    name: String,
+    type: { type: String, enum: ['Link', 'PDF', 'Word', 'Video'] },
+    url: String,
+    category: { type: String, default: 'Notes' },
+    uploadedAt: { type: Date, default: Date.now }
+  }],
+  announcements: [{
+    message: String,
+    createdAt: { type: Date, default: Date.now }
+  }],
+  duration: {
+    type: String, // e.g. "40 Hrs"
+    required: true,
+  },
+  rating: {
+    type: Number,
+    default: 4.5,
+  },
+  enrollments: {
+    type: Number,
+    default: 0
+  },
+  tag: {
+    type: String, // e.g. "Bestseller", "New"
+    default: null,
+  },
+  category: {
+    type: String,
+    enum: ['Web Development', 'Data Science', 'AI', 'DSA', 'Core Engineering'],
+    default: 'Web Development',
+  },
+  isComingSoon: {
+    type: Boolean,
+    default: false,
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+module.exports = mongoose.model('Course', CourseSchema);
